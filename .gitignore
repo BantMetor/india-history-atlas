@@ -1,0 +1,11 @@
+data/
+__pycache__/
+*.pyc
+.venv/
+articles.py
+inspectmap.py
+gallery.py
+frames.jpg
+refine.py
+retry.py
+wiki.py

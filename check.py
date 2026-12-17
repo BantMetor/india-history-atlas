@@ -1,0 +1,21 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+with sync_playwright() as p:
+ b=p.chromium.launch(channel='msedge',headless=True)
+ page=b.new_page(viewport=dict(width=1350,height=820))
+ page.on('pageerror',lambda e:print(e))
+ page.goto(Path('天竺图志.html').absolute().as_uri())
+ page.screenshot(path='desktop.png')
+ page.set_viewport_size(dict(width=390,height=844))
+ page.wait_for_timeout(200)
+ page.screenshot(path='mobile.png')
+ page.set_viewport_size(dict(width=1350,height=820))
+ print(page.evaluate("""()=>{let n=0;for(let j=0;j<years.length;j++){go(j);for(let k in frame()){select(k);if(!$('story').innerText.includes(DB[k].notes[year()]))throw Error(k);$('all').click();if(!$('story').innerText.includes(DB[k].history[0]))throw Error(k);$('now').click();n++}}return n}"""))
+ page.locator('#find').click()
+ page.fill('#search','阿克巴')
+ page.locator('#results button').first.click()
+ page.locator('#prev').click()
+ page.locator('#next').click()
+ page.locator('#plus').click()
+ page.locator('#reset').click()
+ b.close()

@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>天竺图志 · 印度历史交互地图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203241;background:#fbfaf5;font:15px/1.65 'Microsoft YaHei UI',sans-serif;--ink:#102f44;--gold:#edc686;--serif:'Songti SC',SimSun,serif}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{background:none;border:0;border-radius:6px;padding:6px 11px}button:hover,select:hover{background:#7898a329}button:disabled{opacity:.3;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #db8c36}a{color:#21685e;text-underline-offset:4px}header{display:flex;align-items:center;background:var(--ink);color:white;padding:0 26px;gap:15px;height:66px}header b{font:bold 24px var(--serif);letter-spacing:3px;color:#ffe5ae}header span{color:#c4d6df;border-left:1px solid #ffffff4d;padding-left:17px;letter-spacing:2px;font-size:14px}.space{flex:1}header button{font-size:14px}#app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,32vw,525px);min-height:0}
+#sea{position:relative;overflow:hidden;background:radial-gradient(ellipse at 52% 42%,#e3f2ef,#abd1da 85%);isolation:isolate}#map{width:100%;height:100%;touch-action:none;cursor:grab;display:block}#map:active{cursor:grabbing}#sea:after{content:'';pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 36px #0d384b1c;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.23' d='M0 0H180V180H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+#regions path{stroke:#fffae6;stroke-width:1.25;vector-effect:non-scaling-stroke;cursor:pointer;transition:filter .14s}#regions path:hover{filter:brightness(1.11)}#regions path.sel{stroke:#153b44;stroke-width:2.2;filter:drop-shadow(0 1px 2px #ffffff)}#names text{font-family:var(--serif);font-weight:bold;cursor:pointer;paint-order:stroke;stroke:#ffffefaa;stroke-width:3;stroke-linejoin:round;fill:#143345}#names .sel{fill:white;stroke:#143847;stroke-width:5}#names text:hover{fill:#8c3f10;stroke:white}
+.tools,.key,#status{position:absolute;z-index:2;background:#fffff5ed;border:1px solid #63828755;box-shadow:0 2px 8px #15374917;border-radius:9px}.tools{bottom:24px;left:21px;display:grid}.tools button{font:22px/1.2 Arial;padding:8px 12px}.key{top:18px;left:20px;padding:3px;font-size:14px}.key select{max-width:200px}#status{right:15px;bottom:15px;font-size:12px;padding:4px 10px}#tip{position:absolute;z-index:4;background:#102f44;color:white;border-radius:5px;padding:4px 10px;pointer-events:none;font-size:13px}aside{background:#fffdf7;box-shadow:-4px 0 12px #22374412;z-index:1;display:flex;flex-direction:column;min-height:0}
+.hero{position:relative;background:#194e57;color:white;overflow:hidden;flex:none;padding:27px 26px 24px}.hero svg{position:absolute;right:0;bottom:0;height:100%;opacity:.75}.hero div{position:relative;text-shadow:0 1px 5px #153342}.hero h1{font:bold clamp(24px,2vw,34px)/1.4 var(--serif);margin:0 0 5px;letter-spacing:1px}.hero small{font-size:14px;color:#ffe3a8}nav{display:flex;border-bottom:1px solid #dfded6;padding:0 20px;gap:16px}nav button{flex:1;padding:12px 0;border-radius:0;border-bottom:3px solid transparent;color:#717872}nav .on{border-color:#20776d;font-weight:bold;color:#12665e}article{overflow:auto;padding:19px 28px 34px;scrollbar-width:thin;scrollbar-color:#b9c9c5 transparent}article p{line-height:1.96;margin:0 0 16px;text-align:justify;letter-spacing:.3px}article h2{font:bold 21px/1.6 var(--serif);margin:0 0 12px;color:#174e53}article h3{font-size:14px;margin:16px 0 6px}article section{margin-top:21px;border-top:1px solid #dddcd3;font-size:13px;color:#616e6d}article button{font-size:13px;background:#ebf2ee;margin:3px 4px 3px 0}article button.on{color:white;background:#236660}
+footer{position:relative;background:#faf9f3;padding:18px 28px;display:flex;align-items:center;gap:22px;box-shadow:0 -2px 10px #122f4012;z-index:3}.date{width:162px;flex:none}.date strong{font: bold 32px Georgia,serif}.date small{font-size:14px;margin:0 4px}.date div{font-size:13px;color:#5c6b70}#controls{display:flex;align-items:center;gap:4px}#controls button{font:26px/1 Arial}#controls #play{background:var(--ink);color:white;width:43px;height:43px;border-radius:50%;font-size:16px}.track{position:relative;flex:1;height:60px;margin:0 14px}#range{position:absolute;top:0;width:100%;margin:0;appearance:none;height:32px;background:transparent;z-index:2}#range::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border:3px solid white;border-radius:100%;background:#bd7323;box-shadow:0 0 0 1px #bc8c52}#range::-moz-range-thumb{background:#bd7323;border:3px solid white;border-radius:50%}#rail{position:absolute;left:9px;right:9px;top:15px;height:3px;background:#c9d3d2}#rail i{position:absolute;width:9px;height:9px;top:-3px;margin-left:-4px;background:#a5b7b9;border-radius:50%}#rail i.past{background:#236660}#rail button{position:absolute;top:9px;transform:translateX(-50%);white-space:nowrap;font:13px Georgia,'Microsoft YaHei',serif;padding:5px 4px}#rail button.on{font-weight:bold;color:#9b5e15}
+dialog{width:min(590px,92%);background:#fffdf7;border:none;border-radius:14px;color:var(--ink);padding:22px 28px;max-height:82dvh}dialog::backdrop{background:#102f4488}dialog h2{margin:0 0 12px;font-family:var(--serif)}#close{float:right;font-size:22px}#search{padding:9px;border:1px solid #a3bdb6;width:100%;margin-bottom:10px;border-radius:6px}#results button{text-align:left;display:block;width:100%;border-bottom:1px solid #deded3}#results small{float:right;color:#647878}
+@media(max-width:1000px){main{grid-template-columns:1fr 355px}footer{gap:8px;padding:12px}.date{width:137px}#rail button:nth-of-type(even){display:none}article{padding:16px 20px}}
+@media(max-width:780px){header{padding:0 12px;gap:6px;height:51px}header b{font-size:19px}header span{display:none}header button{font-size:13px;padding:6px}#app{height:auto;display:flex;flex-direction:column}main{display:contents}#sea{height:clamp(355px,53dvh,600px)}footer{order:2;display:grid;grid-template-columns:1fr auto;gap:0;padding:5px 13px 3px;position:sticky;top:0}.date{width:auto}.date div{display:inline;margin-left:10px;font-size:12px}.date strong{font-size:24px}#controls #play{height:33px;width:33px;font-size:12px}#controls button{padding:4px 7px}.track{grid-column:1/-1;height:50px;margin:0 4px}#rail button{font-size:11px}aside{order:3}.hero{padding:15px 20px}.hero h1{font-size:22px}.key{top:7px;left:7px;font-size:12px}.key select{max-width:135px;padding:3px}.tools{left:8px;bottom:10px}.tools button{font-size:17px;padding:6px 9px}#status{bottom:8px;right:6px;font-size:10px}article{overflow:visible}nav button{padding:8px}#tip{display:none}}
+</style>
+<div id="app"><header><svg viewBox="-26 -26 52 52" width="37" height="37" id="wheel" fill="none" stroke="#f4cf88"><circle r="23" stroke-width="2"/><circle r="5" fill="#f4cf88"/></svg><b>天竺图志</b><span>印度历史交互地图</span><div class="space"></div><button id="find">⌕　查找政权</button><button id="info">读图说明</button></header>
+<main><div id="sea"><svg id="map" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="95" height="105" patternUnits="userSpaceOnUse"><path d="M0 105V0H95" fill="none" stroke="#558998" opacity=".29" stroke-width="1.3"/></pattern></defs><g id="world"><path id="land" fill="#e7e6d8" stroke="#91afa9" stroke-width="1.6"/><path fill="url(#grid)" d="M-2000 -2000H2500V2500H-2000Z"/><g text-anchor="middle" fill="#417784" font-family="SimSun,serif" font-size="18" letter-spacing="6" pointer-events="none"><text x="180" y="494">阿拉伯海</text><text x="625" y="501">孟加拉湾</text><text x="349" y="701">印度洋</text><text x="550" y="168" transform="rotate(17 550 168)" fill="#929887" font-size="15">喜马拉雅山脉</text><text x="469" y="660" font-size="12" letter-spacing="1">斯里兰卡</text></g><g id="regions"></g><g id="names" text-anchor="middle"></g></g></svg>
+<div class="key"><select id="list" aria-label="当前地图的政权"></select></div><div class="tools"><button id="plus" title="放大">+</button><button id="minus" title="缩小">−</button><button id="reset" title="复位地图">⌖</button></div><button id="status">范围示意 · 浅灰为未收录区</button><div id="tip" hidden></div></div>
+<aside><div class="hero"><svg viewBox="0 0 220 140" aria-hidden="true"><circle cx="160" cy="71" r="47" fill="#ecc580"/><path d="M0 140L50 106 86 112 151 69 220 101V140" fill="#618a83"/><g fill="#123b45" stroke="#ecc580" stroke-width=".8"><path d="M36 146V120H100V90H125V72H168V90H204V140Z"/><path d="M123 72C101 51 144 45 146 28C148 45 191 51 169 72Z"/><path d="M146 34V17M119 73H174M127 80H166"/><g id="tower"><path d="M90 130L93 64H90V59H104V64H101L104 130ZM91 59V50H103V59ZM89 50Q90 42 97 38Q104 42 105 50ZM97 38V32"/></g><use href="#tower" x="100"/><path id="arch" d="M135 140V105Q135 96 146 90Q157 96 157 105V140" fill="#245461"/><use href="#arch" transform="translate(39 46) scale(.64)"/><use href="#arch" transform="translate(80 46) scale(.64)"/></g><path d="M0 140Q40 112 99 130T220 115V140" fill="#123843"/></svg><div><h1 id="title"></h1><small id="period"></small></div></div>
+<nav><button id="now" class="on"></button><button id="all">政权通史</button></nav><article id="story"></article></aside></main>
+<footer><div class="date"><span id="year"></span><div id="era"></div></div><div id="controls"><button id="prev" title="上一期">‹</button><button id="play" title="自动播放">▶</button><button id="next" title="下一期">›</button></div><div class="track"><div id="rail"></div><input type="range" min="0" step="1" id="range" aria-label="历史年代"></div></footer></div>
+<dialog id="modal"><button id="close" aria-label="关闭">×</button><div id="contents"></div></dialog>
+<script>
+/*DATA*/
+
+const $=s=>document.getElementById(s),years=Object.keys(MAPS).map(Number).sort((a,b)=>a-b),fmt=y=>(y<0?'前':'')+Math.abs(y),keys=Object.keys(DB)
+const stages='列国时代 孔雀兴起 阿育王时代 孔雀晚期 南北诸国 笈多盛期 德干争雄 三方争霸 朱罗崛起 德里南征 南北诸邦 莫卧儿兴起 阿克巴时代 沙贾汗时代 德干战争 帝国分权 马拉塔联盟 公司扩张 英马对峙 王室统治 殖民世纪之交 第一次世界大战 省级自治 二战结束 独立与建国 当代南亚'.split(' ')
+const short={mai:"弥勒迦",pav:"帕拉瓦",cha:"遮娄其",kan:"曲女城",delhi:'德里苏丹国',vij:'毗奢耶那伽罗',ahm:'艾哈迈德讷格尔',bid:'比达尔',bij:'比贾布尔',gol:'戈尔康达',gaj:'象主',ben:'孟加拉',guj:'古吉拉特',raj:'拉杰普特',sin:'信德',aho:'阿洪',cen:'中印度诸邦',mag:'摩揭陀',iron:'巨石文化区',bac:'希腊化西北',pra:'普腊蒂诃罗',ras:'罗湿陀罗拘陀',pal:'波罗',cho:'朱罗',pan:'潘地亚',kal:'羯陵伽',wes:'西遮娄其',ganE:'东恒伽',vak:'伐迦陀迦',nay:'南方诸邦',mar:'马拉塔',mys:'迈索尔',tra:'特拉凡哥尔',hyd:'海得拉巴',sik:'锡克',eic:'东印度公司',brit:'英属印度',ind:'印度',ban:'孟加拉国',sha:'印度沙希',ven:'文吉'}
+const colors='76b5a5 e6ad67 93aeda cf8e85 a8bd7d c29dc6 75b9cc e1c578 b9a3dc 98c6a5'.split(' '),fixed={mai:2,pav:6,cha:1,kan:0,delhi:0,vij:1,ahm:2,bid:7,bij:3,gol:4,ben:3,guj:4,raj:7,sin:5,gaj:6,cen:8,aho:0,mug:0,mar:1,nay:5,hyd:2,mys:4,tra:3,eic:3,brit:1,ind:1,pak:0,ban:5,oud:9,sik:6,mag:1,iron:0,mau:0,tam:3,dec:1,gup:1,vak:0,cho:1,pal:4,pan:5,ras:0,pra:3}
+let i=10,key='delhi',mode='now',timer,zoom=1,dx=0,dy=0,unit,drag,blocked=false
+const year=()=>years[i],frame=()=>MAPS[year()],when=k=>years.filter(y=>MAPS[y][k])
+$('wheel').innerHTML+=Array.from({length:24},(_,j)=>'<path d="M0 0L1.4 9 0 23 -1.4 9Z" fill="#f4cf88" stroke="none" transform="rotate('+j*15+')"/>').join('')
+$('land').setAttribute('d',LAND)
+function view(){
+ let w=$('sea').clientWidth,h=$('sea').clientHeight
+ unit=Math.min(w/720,h/737)
+ dx=Math.min(w*.44*zoom,Math.max(-w*.44*zoom,dx));dy=Math.min(h*.44*zoom,Math.max(-h*.44*zoom,dy))
+ $('world').setAttribute('transform','translate('+(w/2+dx)+' '+(h/2+dy)+') scale('+unit*zoom+') translate(-426 -346)')
+}
+function scale(x){let a=zoom;zoom=Math.max(1,Math.min(5,zoom*x));dx*=zoom/a;dy*=zoom/a;if(zoom===1)dx=dy=0;view()}
+$('plus').onclick=()=>scale(1.32);$('minus').onclick=()=>scale(1/1.32);$('reset').onclick=()=>scale(.01)
+$('map').onwheel=e=>{e.preventDefault();scale(e.deltaY>0?.88:1.15)}
+$('map').onpointerdown=e=>{blocked=false;drag=[e.clientX,e.clientY,dx,dy]}
+window.addEventListener('pointerup',()=>drag=null)
+window.addEventListener('pointercancel',()=>drag=null)
+$('map').onpointermove=e=>{
+ if(drag){let [x,y,u,v]=drag;if(Math.hypot(e.clientX-x,e.clientY-y)>5)blocked=true;if(blocked){dx=u+e.clientX-x;dy=v+e.clientY-y;view()}}
+ let k=e.target.dataset.k,t=$('tip');t.hidden=!k||!!drag
+ if(!t.hidden){t.textContent=DB[k].name;t.style.left=Math.max(2,Math.min(e.clientX+15,$('sea').clientWidth-t.offsetWidth-6))+'px';t.style.top=(e.clientY-$('sea').getBoundingClientRect().top-40)+'px'}
+}
+$('map').onpointerleave=()=>$('tip').hidden=true
+$('map').onclick=e=>{if(!blocked&&e.target.dataset.k)select(e.target.dataset.k)}
+function select(k){stop();key=k;render();$('tip').hidden=true}
+$('list').onchange=e=>select(e.target.value)
+function article(){
+ const d=DB[key],y=year(),t=mode==='now',others=when(key)
+ $('title').textContent=d.name;$('period').textContent=d.life;$('now').textContent=fmt(y)+' 年前后'
+ $('all').className=t?'':'on';$('now').className=t?'on':''
+ let source='https://en.wikipedia.org/wiki/'+encodeURIComponent(d.url)
+ $('story').innerHTML='<h2>'+(t?stages[i]+' · '+fmt(y)+'年':d.name+'的兴衰与变迁')+'</h2>'+(t?[d.notes[y]]:d.history).map(p=>'<p>'+p+'</p>').join('')+
+ (t?'<button id="more">阅读完整通史　›</button>':'')+
+ (others.length>1?'<section><h3>追踪这片区域</h3>'+others.map(n=>'<button class="'+(n===y?'on':'')+'" data-year="'+n+'">'+fmt(n)+'</button>').join('')+'</section>':'')+
+ (t&&Object.keys(frame()).length>1?'<section><h3>同一时期的其他地区</h3>'+Object.keys(frame()).filter(k=>k!==key).map(k=>'<button data-other="'+k+'">'+DB[k].name+'</button>').join('')+'</section>':'')+
+ '<section><h3>维基百科延伸阅读</h3><a target="_blank" rel="noopener" href="'+source+'">'+d.url.replaceAll('_',' ')+' ↗</a>　<a target="_blank" rel="noopener" href="https://zh.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(d.name)+'">中文检索 ↗</a><div>依据百科条目整理，史实与断代可沿原文注释核查。</div></section>'
+ $('story').scrollTop=0
+}
+$('story').onclick=e=>{if(e.target.dataset.other)select(e.target.dataset.other);if(e.target.id==='more')$('all').click();if(e.target.dataset.year){stop();mode='now';go(years.indexOf(+e.target.dataset.year))}}
+for(let m of ['all','now'])$(m).onclick=()=>{stop();mode=m;article()}
+function render(){
+ let f=frame(),y=year(),ids=Object.keys(f)
+ if(!f[key])key=ids[0]
+ $('list').innerHTML=ids.map(k=>'<option value="'+k+'">'+DB[k].name+'</option>').join('');$('list').value=key
+ $('regions').innerHTML=ids.filter(k=>k!==key).concat(key).map(k=>'<path data-k="'+k+'" class="'+(k===key?'sel':'')+'" fill="#'+colors[k==='raj'&&y>=1783?5:fixed[k]??keys.indexOf(k)%10]+'" fill-rule="evenodd" d="'+f[k][0]+'"/>').join('')
+ let used=[]
+ $('names').innerHTML=[key,...ids.filter(k=>k!==key).sort((a,b)=>f[b][3]-f[a][3])].map(k=>{
+ let [,x,z,a]=f[k],name=short[k]||DB[k].name,size=k===key?20:a>=45?18:a>=15?16:a>=6?14:12
+ if(k==='bid'){x+=5;z-=15}if(k==='bij')z+=10;if(k==='ahm')z+=5
+ let w=name.length*size/2
+ if(used.some(([u,v,r,s])=>Math.abs(x-u)<w+r+4&&Math.abs(z-v)<(s+size)/2+5))return ''
+ used.push([x,z,w,size]);return '<text data-k="'+k+'" class="'+(k===key?'sel':'')+'" x="'+x+'" y="'+z+'" dominant-baseline="central" font-size="'+size+'">'+name+'</text>'
+ }).join('')
+ $('range').value=i;$('range').setAttribute('aria-valuetext',fmt(y)+'年')
+ $('year').innerHTML='<small>'+(y<0?'公元前':'公元')+'</small><strong>'+Math.abs(y)+'</strong><small>年</small>';$('era').textContent=stages[i]
+ $('prev').disabled=i===0;$('next').disabled=i===years.length-1
+ $('rail').innerHTML=years.map((n,j)=>'<i class="'+(j<=i?'past':'')+'" style="left:'+j*100/(years.length-1)+'%"></i>'+([0,2,4,6,8,10,12,14,16,18,20,22,25].includes(j)?'<button data-j="'+j+'" style="left:'+j*100/(years.length-1)+'%" class="'+(i===j?'on':'')+'">'+fmt(n)+'</button>':'')).join('')
+ $('rail').style.background='linear-gradient(to right,#236660 '+i*100/(years.length-1)+'%,#c9d3d2 0)'
+ article()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').title='自动播放'}
+function go(j){i=Math.min(years.length-1,Math.max(j,0));render()}
+$('range').max=years.length-1;$('range').oninput=e=>{stop();go(+e.target.value)}
+$('prev').onclick=()=>{stop();go(i-1)};$('next').onclick=()=>{stop();go(i+1)}
+$('rail').onclick=e=>{if(e.target.dataset.j){stop();go(+e.target.dataset.j)}}
+$('play').onclick=()=>{if(timer)return stop();if(i===years.length-1)go(0);mode='now';article();$('play').textContent='Ⅱ';$('play').title='暂停';timer=setInterval(()=>{go(i+1);if(i===years.length-1)stop()},3500)}
+$('close').onclick=()=>$('modal').close()
+$('find').onclick=()=>{stop();$('contents').innerHTML='<h2>政权与地区目录</h2><input id="search" placeholder="搜索名称、人物或事件"><div id="results"></div>';$('modal').showModal()
+ let search=()=>{let q=$('search').value.trim().toLowerCase();$('results').innerHTML=keys.filter(k=>JSON.stringify(DB[k]).toLowerCase().includes(q)).map(k=>{let a=when(k),j=a.find(n=>DB[k].notes[n].includes(q)&&q)||a.reduce((p,n)=>Math.abs(n-year())<Math.abs(p-year())?n:p);return '<button data-go="'+k+'" data-j="'+years.indexOf(j)+'"><small>'+fmt(j)+' 年</small>'+DB[k].name+'</button>'}).join('')||'没有匹配的条目'}
+ $('search').oninput=search;search();$('search').focus()
+ $('results').onclick=e=>{let b=e.target.closest('button');if(b){key=b.dataset.go;mode='now';scale(.01);go(+b.dataset.j);$('modal').close()}}}
+$('info').onclick=$('status').onclick=()=>{stop();$('contents').innerHTML='<h2>怎样读这张图</h2><p>拖动时间轴或播放，点选彩色区域查看当地事件与通史。可拖动地图、滚轮缩放。小区域可从左上角列表选择。切换年份会尽量保留当前政权，消失后改选该期主要条目。</p><p>26 个节点按顺序等距排列，实际间隔不同。年份是观察点，文字可前后延伸。古代常以世纪为单位，近现代通常聚焦一年或数年。相邻快照相同，表示这一比例下沿用同一范围。</p><h3>边界与局限</h3><p>彩色表示选录的政权、势力圈或地区，浅灰表示未收录。古代的进贡、军事远征与直接行政有别。图形经过简化、剪裁和合并，仅供入门，不能用于判断现代主权或精确边界。</p><p>地图集中于今印度、巴基斯坦和孟加拉国一带，省略境外领土。前250年以孔雀范围补入羯陵伽，前200年孔雀沿用盛期大致范围。1600年参考1650年北方图形，1700年马拉塔参考1715年。阿萨姆等部分区域手绘。1871至1945年共用殖民统治轮廓，三处土邦单列，其他土邦合并显示。1960年及2010年使用对应年份的简化国界。</p><h3>来源与整理</h3><p>底图取自 André Ourednik 及贡献者的 <a target="_blank" rel="noopener" href="https://github.com/aourednik/historical-basemaps">Historical Basemaps</a>。中文内容参考各条所列维基百科词条编写，附原文与中文检索。维基百科贡献者的原文及本图志的整理文字依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 分享。百科是二手汇编，建议查阅引注的学术文献。</p>';$('modal').showModal()}
+new ResizeObserver(view).observe($('sea'));view();render()
+</script></html>
