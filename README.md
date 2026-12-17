@@ -2,6 +2,8 @@
 
 沿时间轴探索公元前 500 年至 2010 年的印度次大陆。全图收录 26 个时间节点、55 个政权或历史地区、147 条分期记录。
 
+**[在线打开天竺图志](https://bantmetor.github.io/india-history-atlas/)**　手机和电脑均可直接使用。
+
 **离线使用**　[下载天竺图志.html](https://raw.githubusercontent.com/BantMetor/india-history-atlas/main/天竺图志.html)，保存后用浏览器打开。也可以通过 GitHub 的 Code → Download ZIP 下载并解压整个项目。阅读地图和正文无需联网，打开百科链接需要网络。
 
 ![1500 年的印度次大陆与德里苏丹国条目](desktop.png)
@@ -16,7 +18,7 @@
 
 ## 构建与验证
 
-仓库已包含生成的地图数据和单文件成品。修改正文 history.txt 或界面 template.html 后，在仓库根目录运行以下命令即可重新打包，无需安装第三方库。
+仓库已包含生成的地图数据和单文件成品。修改正文 history.txt 或界面 template.html 后，在仓库根目录运行以下命令即可重新打包，无需安装第三方库。打包会同步更新离线版和 docs/index.html。将更新后的文件推送至 main 分支后，GitHub Pages 会从 docs 目录发布。
 
 ~~~sh
 python pack.py
